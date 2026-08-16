@@ -1,0 +1,32 @@
+name: Compilar Mod FNF
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Baixando o Código
+        uses: actions/checkout@v4
+      - name: Instalando o Haxe
+        uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.2.5
+      - name: Instalando Bibliotecas
+        run: |
+          haxelib setup C:\haxelib
+          haxelib install lime 8.0.1
+          haxelib install openfl 9.2.1
+          haxelib install flixel 4.11.0
+          haxelib install flixel-addons 2.11.0
+          haxelib install flixel-ui
+          haxelib install flixel-tools
+          haxelib install linc_luajit
+          haxelib install hxCodec 2.5.1
+          haxelib install discord-rpc 1.0.0
+          haxelib git faxe https://github.com
+      - name: Compilando Jogo
+        run: lime build windows -release
+      - name: Guardar Executavel
+        uses: actions/upload-artifact@v4
+        with:
+          name: Jogo-Pronto
+          path: export/release/windows/bin

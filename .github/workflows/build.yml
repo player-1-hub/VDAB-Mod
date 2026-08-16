@@ -22,6 +22,7 @@ jobs:
           haxelib install linc_luajit
           haxelib install hxCodec 2.5.1
           haxelib install discord-rpc 1.0.0
+          haxelib install hscript
           haxelib git faxe https://github.com/ashea-code/faxe
       - name: Compilando Jogo
         run: haxelib run lime build windows -release
